@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-theme-bg-color: #111827;
+  --tg-theme-text-color: #f9fafb;
+  --tg-theme-hint-color: #9ca3af;
+  --tg-theme-link-color: #60a5fa;
+  --tg-theme-button-color: #2563eb;
+  --tg-theme-button-text-color: #f9fafb;
+  --tg-theme-secondary-bg-color: #1f2937;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+.card {
+  @apply rounded-2xl bg-tg-secondary p-4 shadow;
+}
+
+.button-primary {
+  @apply rounded-full bg-tg-button px-4 py-2 text-sm font-semibold text-tg-button-text;
+}
+
+.button-secondary {
+  @apply rounded-full border border-white/10 px-4 py-2 text-sm text-tg-text;
+}

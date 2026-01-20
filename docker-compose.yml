@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./apps/server
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./apps/server/.env
+    volumes:
+      - ./apps/server/prisma:/app/prisma
+      - ./apps/server/src:/app/src
+    command: npm run dev
+  web:
+    build: ./apps/web
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./apps/web/.env
+    volumes:
+      - ./apps/web/src:/app/src
+      - ./apps/web/index.html:/app/index.html
+    command: npm run dev -- --host
+  bot:
+    build: ./apps/bot
+    env_file:
+      - ./apps/bot/.env
+    command: npm run dev
